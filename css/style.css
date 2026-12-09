@@ -1,13 +1,13 @@
 :root {
   color-scheme:dark;
-  --bg:#0f172a;
-  --side:#141c2c;
+  --bg:#091b32;
+  --side:#10243b;
   --card:#1e293b;
   --line:#303442;
   --text:#f8fafc;
   --muted:#a3aabd;
-  --primary:#8764f8;
-  --accent:#b5a2ff;
+  --primary:#2563eb;
+  --accent:#93c5fd;
   --panel:var(--card);
   --border:var(--line);
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
@@ -96,7 +96,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 }
 
 .brand>span>span {
-  color:#b29afa;
+  color:#83bcff;
 }
 
 .nav-caption {
@@ -131,12 +131,12 @@ nav a:hover {
 }
 
 nav a[aria-current] {
-  background:#302842;
-  color:#c5afff;
+  background:#193958;
+  color:#bfddff;
 }
 
 nav a[aria-current] svg {
-  color:#ad8cff;
+  color:#74b5ff;
 }
 
 .side-bottom {
@@ -171,7 +171,7 @@ nav a[aria-current] svg {
 .track i {
   display:block;
   height:100%;
-  background:#9372f6;
+  background:#4289ef;
 }
 
 .side-bottom small {
@@ -265,7 +265,7 @@ main {
   overflow:hidden;
   border:1px solid #4a3c64;
   border-radius:16px;
-  background:linear-gradient(100deg,#252134 0%,#242033 47%,#312744 100%);
+  background:linear-gradient(100deg,#112d4d 0%,#15365a 47%,#204974 100%);
   min-height:284px;
   display:flex;
   align-items:center;
@@ -289,7 +289,7 @@ main {
 
 .hero-tag {
   text-transform:uppercase;
-  color:#c5acf9;
+  color:#a7d5ff;
   letter-spacing:1.65px;
   font-size:9px;
   font-weight:700;
@@ -299,7 +299,7 @@ main {
 }
 
 .hero-tag span {
-  background:#b294fa;
+  background:#78b6ff;
 }
 
 .hero h1 {
@@ -348,7 +348,7 @@ main {
 }
 
 .btn.primary,.primary {
-  background:#6366f1;
+  background:var(--primary);
   border-color:#9673ff;
   color:white;
 }
@@ -800,11 +800,11 @@ main .lesson-content p, main .lesson-content li {max-width:70ch}
 main .study-link {min-height:44px;align-items:center}
 .section-head a {min-height:44px}
 .metric strong,.result-box strong,.count {font-variant-numeric:tabular-nums}
-.hero {border-color:#514768;background-color:#27233a}
+.hero {border-color:#375b83;background-color:#143253}
 .hero h1 {letter-spacing:-.042em}
 .hero-tag {font-size:10px}
-.hero .primary {background:#7353d6;border-color:#a78bf3}
-#sidebar nav a[aria-current] {box-shadow:inset 3px 0 #ad8cff}
+.hero .primary {background:var(--primary);border-color:#6097ff}
+#sidebar nav a[aria-current] {box-shadow:inset 3px 0 #74b5ff}
 #sidebar {overflow-y:auto}
 .module-card {padding:0 20px;position:relative}
 .module-card .card-top {
@@ -852,3 +852,5 @@ main .study-link {min-height:44px;align-items:center}
   .section-head p {font-size:12px}
   .module-card .card-top {min-height:66px;padding-top:12px;padding-bottom:12px}
 }
+
+.hero-art,.brand img {filter:hue-rotate(315deg)}
