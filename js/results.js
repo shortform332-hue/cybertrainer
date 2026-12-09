@@ -1,9 +1,10 @@
 import {getState, summary, resetProgress, storageAvailable} from './storage.js';
 
-const names = {mail: 'Фишинговые письма', password: 'Безопасность паролей', links: 'Подозрительные ссылки',
-  scam: 'Интернет-мошенничество', final: 'Итоговый тест', terminal: 'Терминал'};
+import {modules} from './catalog.js';
+
+const names = Object.fromEntries(modules.map(m => [m.id, m.title]));
 const missionNames = ['Подозрительная загрузка', 'Скрытый файл', 'Поиск подозрительных файлов',
-  'Анализ системных журналов', 'Проверка целостности файлов'];
+  'Анализ системных журналов', 'Проверка целостности файлов', 'Проверка резервной копии'];
 
 function textElement(tag, value) {
   const node = document.createElement(tag);
@@ -21,8 +22,8 @@ export function renderResults(root) {
   root.innerHTML = `<section class="study-page">
     <header class="study-header"><h1>Статистика</h1><p>Ваши результаты и темы, к которым стоит вернуться.</p></header>
     <div class="result-metrics">
-      ${metric('Всего баллов', data.points, 'Из 1050 возможных')}
-      ${metric('Пройдено модулей', data.completed + ' / 6', data.progress + '% программы')}
+      ${metric('Всего баллов', data.points, 'Из ' + Object.values(data.modules).reduce((sum, m) => sum + m.max, 0) + ' возможных')}
+      ${metric('Пройдено модулей', data.completed + ' / ' + modules.length, data.progress + '% программы')}
       ${metric('Точность ответов', data.accuracy + '%', data.right + ' верных из ' + data.answered)}
       ${metric('Успеваемость', data.performance + '%', data.level)}
     </div>
@@ -33,7 +34,7 @@ export function renderResults(root) {
       <section class="study-panel"><h2>Что повторить</h2><div class="study-recommendations"></div></section>
     </div>
     <section class="study-panel"><h2>Терминальные миссии</h2>
-      <p>Пройдено ${data.missionCount} из 5 · ${data.terminalPoints} из 500 баллов</p>
+      <p>Пройдено ${data.missionCount} из ${data.modules.terminal.count} · ${data.terminalPoints} из ${data.modules.terminal.max} баллов</p>
       <ul class="mission-results">${missionNames.map((name,i) => `<li><span>${name}</span><b>${state.missions[i] ? state.missions[i].score + ' / 100' : 'Предстоит'}</b></li>`).join('')}</ul>
       <p>В завершённых расследованиях использовано подсказок — ${data.hints}. Обнаружено подозрительных файлов — ${data.found}.</p>
       <p class="known-commands"></p>

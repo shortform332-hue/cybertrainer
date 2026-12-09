@@ -1,6 +1,6 @@
 :root {
   color-scheme:dark;
-  --bg:#091b32;
+  --bg:#102d5c;
   --side:#10243b;
   --card:#1e293b;
   --line:#303442;
@@ -95,8 +95,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   letter-spacing:-1.35px;
 }
 
+.brand>span {color:#81bdff}
+
 .brand>span>span {
-  color:#83bcff;
+  color:#fff;
 }
 
 .nav-caption {
@@ -265,7 +267,7 @@ main {
   overflow:hidden;
   border:1px solid #4a3c64;
   border-radius:16px;
-  background:linear-gradient(100deg,#112d4d 0%,#15365a 47%,#204974 100%);
+  background:linear-gradient(100deg,#123e88 0%,#1756af 47%,#2876cc 100%);
   min-height:284px;
   display:flex;
   align-items:center;
@@ -276,7 +278,7 @@ main {
   position:absolute;
   inset:0;
   z-index:-1;
-  background-image:linear-gradient(#a993d80e 1px,transparent 1px),linear-gradient(90deg,#a993d80e 1px,transparent 1px);
+  background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);
   background-size:27px 27px;
   mask-image:linear-gradient(90deg,transparent,#000);
 }
@@ -313,7 +315,7 @@ main {
 .hero p {
   font-size:14px;
   line-height:1.5;
-  color:#c5c1d1;
+  color:#edf6ff;
 }
 
 .hero .btn {
@@ -800,10 +802,10 @@ main .lesson-content p, main .lesson-content li {max-width:70ch}
 main .study-link {min-height:44px;align-items:center}
 .section-head a {min-height:44px}
 .metric strong,.result-box strong,.count {font-variant-numeric:tabular-nums}
-.hero {border-color:#375b83;background-color:#143253}
+.hero {border-color:#538bd0;background-color:#1756af;color:#fff}
 .hero h1 {letter-spacing:-.042em}
 .hero-tag {font-size:10px}
-.hero .primary {background:var(--primary);border-color:#6097ff}
+.hero .primary {background:#fff;border-color:#fff;color:#123e88}
 #sidebar nav a[aria-current] {box-shadow:inset 3px 0 #74b5ff}
 #sidebar {overflow-y:auto}
 .module-card {padding:0 20px;position:relative}
@@ -854,3 +856,16 @@ main .study-link {min-height:44px;align-items:center}
 }
 
 .hero-art,.brand img {filter:hue-rotate(315deg)}
+
+.cipher-alphabet {
+  max-width: 62ch;
+  margin-block: 0.75rem 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--side);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0.3rem;
+  color: var(--text);
+  font-family: ui-monospace, monospace;
+  line-height: 1.8;
+  word-spacing: 0.12em;
+}

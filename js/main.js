@@ -15,7 +15,7 @@ function shell(){
  <a href="index.html" class="brand"><img src="assets/icons/logo.svg" alt="" width="34"><span>Cyber<span>Trainer</span></span></a>
  <div class="nav-caption">Рабочее пространство</div>
  <nav aria-label="Основная навигация">${nav.map(([id,glyph,label])=>`<a href="${id}.html" ${id===current[0]?'aria-current="page"':''}>${icon(glyph)}${label}</a>`).join('')}</nav>
- <div class="side-bottom"><div class="path-label">${icon('activity',16)} Прогресс обучения <b>${stats.progress}%</b></div><div class="track"><i style="width:${stats.progress}%"></i></div><small>Пройдено модулей · ${stats.completed} из 6</small>
+ <div class="side-bottom"><div class="path-label">${icon('activity',16)} Прогресс обучения <b>${stats.progress}%</b></div><div class="track"><i style="width:${stats.progress}%"></i></div><small>Пройдено модулей · ${stats.completed} из ${modules.length}</small>
  <div class="profile"><span class="avatar">${icon('user')}</span><div><strong>Ученик</strong><small>${stats.level}</small></div></div></div>`;
  document.querySelector('#topbar').innerHTML=`<button class="mobile-menu" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button><span class="crumb">${icon('folder',16)} Платформа</span><span class="slash">/</span><strong>${current[2]}</strong><span class="env"><i></i> Учебная среда</span><button class="nav-shade" aria-label="Закрыть меню" tabindex="-1" hidden></button>`;
  const toggle=document.querySelector('.mobile-menu');
@@ -48,7 +48,7 @@ function cards(catalog=false){
  const stats=summary();
  return `<div class="cards">${modules.map(m=>{
  const result=stats.modules[m.id];
- const finished=m.id==='terminal'?stats.missionCount:(result.completed?m.count:0);
+ const finished=m.id==='terminal'?stats.missionCount:result.covered;
  return `<a class="module-card ${m.color}" href="${moduleUrl(m.id)}"><div class="card-top"><span class="card-diagram" aria-hidden="true">${icon(m.icon,70)}</span><span class="tile">${icon(m.icon,25)}</span><span class="count">${m.count} ${m.unit}</span></div><h3>${m.title}</h3><p>${m.desc}</p>${catalog?`<small>Лучший результат · ${result.score} / ${result.max}</small><small>Пройдено · ${finished} из ${m.count}</small><div class="track"><i style="width:${100*finished/m.count}%"></i></div>`:''}<div class="card-foot"><span>${result.completed?'Пройти ещё раз':'Открыть модуль'}</span>${icon('arrow',16)}</div></a>`;
  }).join('')}</div>`;
 }
@@ -58,7 +58,7 @@ function home(){
  <h1>Лаборатория<br>кибербезопасности</h1><p>Учитесь распознавать цифровые угрозы<br class="wide"> и защищать себя на практике.</p>
  <a class="btn primary" href="theory.html">Начать обучение ${icon('arrow',17)}</a></div><img class="hero-art" src="assets/shield.svg" alt=""></section>
  <div class="metrics">
- ${metric('layers','violet','Пройдено модулей',s.completed,'/ 6')}
+ ${metric('layers','violet','Пройдено модулей',s.completed,'/ '+modules.length)}
  ${metric('trophy','orange','Набрано баллов',s.points,'баллов')}
  ${metric('target','mint','Точность ответов',s.answered?s.accuracy:'—',s.answered?'%':'')}
  </div>

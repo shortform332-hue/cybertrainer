@@ -1,10 +1,7 @@
 import {saveQuiz} from './storage.js';
 import {addPasswordLab} from './password.js';
 
-const titles = {
-  mail: 'Фишинговые письма', password: 'Безопасность паролей', links: 'Подозрительные ссылки',
-  scam: 'Интернет-мошенничество', final: 'Итоговый тест'
-};
+import {modules} from './catalog.js';
 
 function element(parent, tag, className, content) {
   const node = document.createElement(tag);
@@ -45,13 +42,18 @@ function showClue(body, question) {
 
 export async function renderQuiz(root, id) {
   root.replaceChildren();
-  if (!Object.hasOwn(titles, id)) {
+  const module = modules.find(item => item.id === id && item.id !== 'terminal');
+  if (!module) {
     element(root, 'h1', '', 'Тренажёр не найден');
     element(root, 'a', 'btn', 'К каталогу').href = 'training.html';
     return;
   }
   element(root, 'a', 'quiz-back', '←  Все тренажёры').href = 'training.html';
-  element(root, 'h1', 'quiz-title', titles[id]);
+  element(root, 'h1', 'quiz-title', module.title);
+  if (id === 'caesar') {
+    element(root, 'a', 'quiz-back', 'Повторить правило сдвига').href = 'theory.html#caesar';
+    element(root, 'p', 'cipher-alphabet', 'А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я');
+  }
   const area = element(root, 'section', 'quiz-area', 'Загружаем задания…');
   let questions;
   try {

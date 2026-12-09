@@ -590,5 +590,71 @@
     "answers": [
       "plan.txt"
     ]
+  },
+  {
+    "title": "Проверка резервной копии",
+    "level": "Средняя",
+    "description": "Перед восстановлением проекта изучите расписание и журнал копирования в папке Backup. Определите время последней завершённой копии проекта atlas.",
+    "goals": [
+      {
+        "label": "Найти документы в папке Backup",
+        "events": [
+          "list:Backup"
+        ]
+      },
+      {
+        "label": "Прочитать расписание и журнал",
+        "events": [
+          "cat:Backup/schedule.txt",
+          "cat:Backup/backup.log"
+        ]
+      },
+      {
+        "label": "Указать время последней успешной копии atlas",
+        "events": [
+          "answer"
+        ]
+      }
+    ],
+    "hints": [
+      "Посмотрите список файлов командой ls Backup.",
+      "Прочитайте оба файла командой cat с путём к файлу.",
+      "Сверьте название проекта и статус операции. Запишите время в формате ЧЧ:ММ."
+    ],
+    "files": [
+      {
+        "name": "schedule.txt",
+        "path": "/home/analyst/Backup/schedule.txt",
+        "size": 171,
+        "type": "Текст UTF-8",
+        "created": "2026-03-11 08:00",
+        "modified": "2026-03-11 10:00",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": "Проекты atlas и map копируются каждый час. Для восстановления подходят записи со статусом ГОТОВО.",
+        "sha256": "c9dac35cc2e9699b3360255a106327e1c2f7d0eebd3a4d7fd3d8fa692c07b3ef",
+        "evidence": false
+      },
+      {
+        "name": "backup.log",
+        "path": "/home/analyst/Backup/backup.log",
+        "size": 97,
+        "type": "Текст UTF-8",
+        "created": "2026-03-11 08:00",
+        "modified": "2026-03-11 10:00",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": "08:00 atlas ГОТОВО\n09:00 atlas ГОТОВО\n10:00 atlas ОШИБКА\n10:00 map ГОТОВО",
+        "sha256": "f53f1f38d64f24fff29b5071d7020707d1871d20c61941ebbf54d6bfb2014f98",
+        "evidence": false
+      }
+    ],
+    "lesson": "Расписание показывает запланированное время. Для выбора копии нужны название проекта и запись об успешном завершении.",
+    "requirements": {},
+    "question": "Когда завершилась последняя успешная копия atlas (ЧЧ:ММ)?",
+    "answers": [
+      "09:00",
+      "9:00"
+    ]
   }
 ]

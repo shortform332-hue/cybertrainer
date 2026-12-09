@@ -1,6 +1,10 @@
+import {modules as catalog} from './catalog.js';
+
 // Баллы за модуль считаем по лучшей завершённой попытке.
 const KEY = 'cybertrainer.progress.v1';
-export const counts = { mail: 10, password: 5, links: 10, scam: 10, final: 20 };
+const previousCounts = {mail:10, password:5, links:10, scam:10, final:20};
+export const counts = Object.fromEntries(catalog.filter(m => m.id !== 'terminal').map(m => [m.id, m.count]));
+const missionTotal = catalog.find(m => m.id === 'terminal').count;
 const empty = () => ({ quizzes: {}, missions: {}, history: [] });
 const integer = (n, min, max) => Number.isSafeInteger(n) && n >= min && n <= max;
 const strings = value => Array.isArray(value)
@@ -13,13 +17,14 @@ function restore(raw) {
   const clean = empty();
   for (const [id, total] of Object.entries(counts)) {
     const row = raw?.quizzes?.[id];
-    if (!row || row.total !== total || !integer(row.best, 0, total) ||
+    const minimum = previousCounts[id] ?? total;
+    if (!row || ![minimum, total].includes(row.total) || !integer(row.best, 0, row.total) ||
         !integer(row.correct, 0, row.best) || !integer(row.attempts, 1, 1000000000) ||
-        row.answered !== total * row.attempts || !integer(row.right, row.best, row.answered)) continue;
-    clean.quizzes[id] = { best: row.best, correct: row.correct, total, attempts: row.attempts,
+        !integer(row.answered, minimum * (row.attempts - 1) + row.total, row.total * row.attempts) || !integer(row.right, row.best, row.answered)) continue;
+    clean.quizzes[id] = { best: row.best, correct: row.correct, total: row.total, attempts: row.attempts,
       answered: row.answered, right: row.right, errors: strings(row.errors) };
   }
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < missionTotal; i++) {
     const row = raw?.missions?.[i];
     if (!row || !integer(row.score, 0, 100)) continue;
     clean.missions[i] = { score: row.score, hints: integer(row.hints, 0, Number.MAX_SAFE_INTEGER) ? row.hints : 0,
@@ -65,7 +70,7 @@ export function saveQuiz(id, {correct, total, errors}) {
 }
 
 export function saveMission(index, {score, hints, commands, found}) {
-  if (!integer(index, 0, 4) || !integer(score, 0, 100) || !integer(hints, 0, 3)) return;
+  if (!integer(index, 0, missionTotal - 1) || !integer(score, 0, 100) || !integer(hints, 0, 3)) return;
   const state = getState();
   const old = state.missions[index];
   state.missions[index] = { score: Math.max(old?.score ?? 0, score), hints: (old?.hints ?? 0) + hints,
@@ -83,17 +88,16 @@ export function summary(state = getState()) {
   for (const [id, count] of Object.entries(counts)) {
     const row = state.quizzes[id];
     const score = (row?.best ?? 0) * 10;
-    modules[id] = {score, max: count * 10, percent: Math.round(score * 10 / count), completed: Boolean(row), count};
+    modules[id] = {score, max: count * 10, percent: Math.round(score * 10 / count), completed: row?.total === count, covered: row?.total ?? 0, count};
     answered += row?.answered ?? 0;
     right += row?.right ?? 0;
   }
   const missions = Object.values(state.missions);
   const terminalPoints = missions.reduce((sum, row) => sum + row.score, 0);
-  modules.terminal = {score: terminalPoints, max: 500, percent: Math.round(terminalPoints / 5),
-    completed: missions.length === 5, count: 5};
+  modules.terminal = {score: terminalPoints, max: missionTotal * 100, percent: Math.round(terminalPoints / missionTotal),
+    completed: missions.length === missionTotal, count: missionTotal};
   const all = Object.values(modules);
   const completed = all.filter(item => item.completed).length;
-  // Каждый из шести модулей даёт до одной шестой общей успеваемости.
   const performance = Math.round(all.reduce((sum, item) => sum + item.score / item.max, 0) * 100 / all.length);
   const level = performance >= 90 ? 'Высокий результат' : performance >= 70 ? 'Продвинутый' :
     performance >= 40 ? 'Базовый' : 'Начинающий';
