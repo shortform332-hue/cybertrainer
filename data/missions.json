@@ -1,0 +1,594 @@
+[
+  {
+    "title": "Подозрительная загрузка",
+    "level": "Начальная",
+    "description": "В загрузках ученика появился счёт за печать. Найдите файл, который маскируется под документ, и изолируйте его после проверки.",
+    "goals": [
+      {
+        "label": "Найти каталог загрузок",
+        "events": [
+          "visit:Downloads"
+        ]
+      },
+      {
+        "label": "Посмотреть содержимое загрузок",
+        "events": [
+          "list:Downloads"
+        ]
+      },
+      {
+        "label": "Определить тип файла со счётом",
+        "events": [
+          "file:Downloads/invoice.pdf.exe"
+        ]
+      },
+      {
+        "label": "Переместить проверенный файл в карантин",
+        "events": [
+          "quarantine:Downloads/invoice.pdf.exe"
+        ]
+      }
+    ],
+    "hints": [
+      "Узнайте, какие папки есть в домашнем каталоге.",
+      "Откройте каталог Downloads командой cd и выведите список через ls.",
+      "У счёта два расширения. Сначала примените file к полному имени, затем quarantine."
+    ],
+    "files": [
+      {
+        "name": "invoice.pdf.exe",
+        "path": "/home/analyst/Downloads/invoice.pdf.exe",
+        "size": 54,
+        "type": "Исполняемый образ PE (учебный макет)",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "d2c26f4df4376b7ccc2d5c24d7770ceb504e5de47760a93af08057bb67c7c051",
+        "evidence": true
+      },
+      {
+        "name": "lesson.pdf",
+        "path": "/home/analyst/Downloads/lesson.pdf",
+        "size": 49,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "7cf41bcf1c53112d3640e667f02b24d2e36573e337f1d30bc58c6c311c8c3fe5",
+        "evidence": false
+      },
+      {
+        "name": "photo.jpg",
+        "path": "/home/analyst/Downloads/photo.jpg",
+        "size": 48,
+        "type": "Изображение JPEG",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "cacdbcc9760dc767480deed6c7ea8907ec1ccfe79097d58ce0540b54d058b5da",
+        "evidence": false
+      },
+      {
+        "name": "notes.txt",
+        "path": "/home/analyst/Documents/notes.txt",
+        "size": 81,
+        "type": "Текст UTF-8",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": "Печать материалов запланирована на пятницу.",
+        "sha256": "f4ce6800ba5f30d2264fa0733d5770269c60a3b893be939cb0d86713b9ec3cdb",
+        "evidence": false
+      }
+    ],
+    "lesson": "Расширение .pdf в середине имени ничего не говорит о формате. Сопоставьте назначение вложения с типом файла.",
+    "requirements": {
+      "Downloads/invoice.pdf.exe": [
+        "file"
+      ]
+    },
+    "question": null,
+    "answers": []
+  },
+  {
+    "title": "Скрытый файл",
+    "level": "Начальная",
+    "description": "После установки программы появился скрытый файл, которого нет в перечне одобренных настроек. Сравните результаты двух просмотров и изучите назначение файла.",
+    "goals": [
+      {
+        "label": "Посмотреть обычный список домашнего каталога",
+        "events": [
+          "list:."
+        ]
+      },
+      {
+        "label": "Показать скрытые файлы",
+        "events": [
+          "all:."
+        ]
+      },
+      {
+        "label": "Изучить содержимое и метаданные записи",
+        "events": [
+          "cat:.sync-note",
+          "stat:.sync-note"
+        ]
+      },
+      {
+        "label": "Изолировать запись о неизвестной синхронизации",
+        "events": [
+          "quarantine:.sync-note"
+        ]
+      }
+    ],
+    "hints": [
+      "Сравните содержимое домашнего каталога с обычным списком.",
+      "Команда ls -la показывает имена, начинающиеся с точки.",
+      "Используйте cat и stat. Найдите запись о передаче данных без согласования, затем примените quarantine."
+    ],
+    "files": [
+      {
+        "name": "approved.txt",
+        "path": "/home/analyst/approved.txt",
+        "size": 69,
+        "type": "Текст UTF-8",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": "Список одобренных скрытых файлов: .theme",
+        "sha256": "49d5e9c0589ffce06e12ff2c72b2616692c7e0af8b6dfbe0322bb0ed31da8170",
+        "evidence": false
+      },
+      {
+        "name": ".theme",
+        "path": "/home/analyst/.theme",
+        "size": 43,
+        "type": "Текст UTF-8",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": true,
+        "content": "Тема интерфейса: тёмная",
+        "sha256": "c584b872c649acf3c6f896adbc6c61c3f5bb7a8bc9e0e93c143371a77b717560",
+        "evidence": false
+      },
+      {
+        "name": ".sync-note",
+        "path": "/home/analyst/.sync-note",
+        "size": 154,
+        "type": "Текст UTF-8",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": true,
+        "content": "Синхронизация личного архива с неизвестным получателем. Согласование: отсутствует.",
+        "sha256": "fc64ce950b66430d998020d57f192ae8618a4c31877fdcb75d74556f293957e5",
+        "evidence": true
+      }
+    ],
+    "lesson": "Точка в начале имени лишь скрывает файл в обычном списке. Повод для расследования — несогласованная передача данных.",
+    "requirements": {
+      ".sync-note": [
+        "cat",
+        "stat"
+      ]
+    },
+    "question": null,
+    "answers": []
+  },
+  {
+    "title": "Поиск подозрительных файлов",
+    "level": "Средняя",
+    "description": "В архив поступили два письма с вложениями под видом PDF. Учётная запись архива также содержит штатный файл данных manual.bin. Сравните типы трёх файлов .bin и изолируйте обе подмены.",
+    "goals": [
+      {
+        "label": "Найти файлы .bin в архиве",
+        "events": [
+          "find:Archive/May/receipt.pdf.bin",
+          "find:Archive/June/ticket.pdf.bin"
+        ]
+      },
+      {
+        "label": "Проверить тип штатного файла",
+        "events": [
+          "file:Archive/June/manual.bin"
+        ]
+      },
+      {
+        "label": "Проверить тип и метаданные обеих подмен",
+        "events": [
+          "file:Archive/May/receipt.pdf.bin",
+          "stat:Archive/May/receipt.pdf.bin",
+          "file:Archive/June/ticket.pdf.bin",
+          "stat:Archive/June/ticket.pdf.bin"
+        ]
+      },
+      {
+        "label": "Изолировать обе подмены",
+        "events": [
+          "quarantine:Archive/May/receipt.pdf.bin",
+          "quarantine:Archive/June/ticket.pdf.bin"
+        ]
+      }
+    ],
+    "hints": [
+      "Вложенные папки можно обойти одним поиском.",
+      "Введите find . -name \"*.bin\" в домашней папке.",
+      "Скопируйте пути из выдачи. Примените file к каждому, stat к исполняемым образам, затем quarantine к ним же."
+    ],
+    "files": [
+      {
+        "name": "receipt.pdf.bin",
+        "path": "/home/analyst/Archive/May/receipt.pdf.bin",
+        "size": 54,
+        "type": "Исполняемый образ PE (учебный макет)",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "11d794fe043bd1f549c9401eb09059dfd0aa4a7bcef62933d6aa14f5f790642b",
+        "evidence": true
+      },
+      {
+        "name": "ticket.pdf.bin",
+        "path": "/home/analyst/Archive/June/ticket.pdf.bin",
+        "size": 53,
+        "type": "Исполняемый образ PE (учебный макет)",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "ff79253a4386d65e2428552454ef9a2e0fb1343774e18bdbfdffcbb2ff7d6091",
+        "evidence": true
+      },
+      {
+        "name": "manual.bin",
+        "path": "/home/analyst/Archive/June/manual.bin",
+        "size": 49,
+        "type": "Данные учебного справочника",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "5afd00d5948e418aa17a00e4cdb80cc9eb9d7e3e439e09073f1301abbdd7ddf2",
+        "evidence": false
+      },
+      {
+        "name": "lesson-1.pdf",
+        "path": "/home/analyst/Archive/May/lesson-1.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "b79c456029904332300160db87bc66333157aced291ad9d018bb4b907ebfb5e8",
+        "evidence": false
+      },
+      {
+        "name": "lesson-2.pdf",
+        "path": "/home/analyst/Archive/May/lesson-2.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "f1e7fe7c32b5624a1b942dc36894d760ec2e49f40b9e77293e38a52fec0573fe",
+        "evidence": false
+      },
+      {
+        "name": "lesson-3.pdf",
+        "path": "/home/analyst/Archive/May/lesson-3.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "6cc8343e237105d0a86cf5522a330081bea5e8079f9fedabcc8cc70ce677c1d9",
+        "evidence": false
+      },
+      {
+        "name": "lesson-4.pdf",
+        "path": "/home/analyst/Archive/May/lesson-4.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "b90f6301cb7a7d11dd7183250e8d88b72af2fb47b1ad32e4716e81d254e27dd1",
+        "evidence": false
+      },
+      {
+        "name": "lesson-5.pdf",
+        "path": "/home/analyst/Archive/May/lesson-5.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "d4fd0579fbdb04c05a91554e49366e2f6289105875605c5cc8197caebc077da6",
+        "evidence": false
+      },
+      {
+        "name": "lesson-6.pdf",
+        "path": "/home/analyst/Archive/May/lesson-6.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "b1bc06cbf9ee3b1fdcb2f6bd2e6187732820adb1e79a18d0724c19af2cdbfed4",
+        "evidence": false
+      },
+      {
+        "name": "lesson-1.pdf",
+        "path": "/home/analyst/Archive/June/lesson-1.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "b79c456029904332300160db87bc66333157aced291ad9d018bb4b907ebfb5e8",
+        "evidence": false
+      },
+      {
+        "name": "lesson-2.pdf",
+        "path": "/home/analyst/Archive/June/lesson-2.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "f1e7fe7c32b5624a1b942dc36894d760ec2e49f40b9e77293e38a52fec0573fe",
+        "evidence": false
+      },
+      {
+        "name": "lesson-3.pdf",
+        "path": "/home/analyst/Archive/June/lesson-3.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "6cc8343e237105d0a86cf5522a330081bea5e8079f9fedabcc8cc70ce677c1d9",
+        "evidence": false
+      },
+      {
+        "name": "lesson-4.pdf",
+        "path": "/home/analyst/Archive/June/lesson-4.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "b90f6301cb7a7d11dd7183250e8d88b72af2fb47b1ad32e4716e81d254e27dd1",
+        "evidence": false
+      },
+      {
+        "name": "lesson-5.pdf",
+        "path": "/home/analyst/Archive/June/lesson-5.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "d4fd0579fbdb04c05a91554e49366e2f6289105875605c5cc8197caebc077da6",
+        "evidence": false
+      },
+      {
+        "name": "lesson-6.pdf",
+        "path": "/home/analyst/Archive/June/lesson-6.pdf",
+        "size": 51,
+        "type": "PDF-документ",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": null,
+        "sha256": "b1bc06cbf9ee3b1fdcb2f6bd2e6187732820adb1e79a18d0724c19af2cdbfed4",
+        "evidence": false
+      }
+    ],
+    "lesson": "Одинаковое расширение встречается у файлов разного назначения. В этом инциденте улики — несоответствие заявленному PDF и фактический исполняемый формат.",
+    "requirements": {
+      "Archive/May/receipt.pdf.bin": [
+        "file",
+        "stat",
+        "find"
+      ],
+      "Archive/June/ticket.pdf.bin": [
+        "file",
+        "stat",
+        "find"
+      ]
+    },
+    "question": null,
+    "answers": []
+  },
+  {
+    "title": "Анализ системных журналов",
+    "level": "Средняя",
+    "description": "Дежурный сообщил о серии отказов при входе. Установите время первого отказа в серии по учебным журналам.",
+    "goals": [
+      {
+        "label": "Найти каталог журналов",
+        "events": [
+          "visit:Logs"
+        ]
+      },
+      {
+        "label": "Прочитать журнал авторизации",
+        "events": [
+          "cat:Logs/auth.log"
+        ]
+      },
+      {
+        "label": "Отфильтровать отказы входа",
+        "events": [
+          "match:Logs/auth.log"
+        ]
+      },
+      {
+        "label": "Указать время начала серии отказов",
+        "events": [
+          "answer"
+        ]
+      }
+    ],
+    "hints": [
+      "Найдите каталог Logs и выберите журнал входа.",
+      "Прочитайте auth.log и сравните статусы событий.",
+      "Используйте grep ОТКАЗ auth.log в каталоге Logs. Введите время первой из последовательных записей об отказе."
+    ],
+    "files": [
+      {
+        "name": "auth.log",
+        "path": "/home/analyst/Logs/auth.log",
+        "size": 214,
+        "type": "Текст UTF-8",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": "08:02 ВХОД УСПЕХ ученик\n09:15 ВХОД УСПЕХ архив\n10:41 ВХОД ОТКАЗ гость\n10:42 ВХОД ОТКАЗ гость\n10:43 ВХОД ОТКАЗ гость\n11:00 ВЫХОД архив",
+        "sha256": "1880eb7fcea0a54f23be6efee98bf7c130f4ec11bfb605eb624ee3f17d59c68d",
+        "evidence": false
+      },
+      {
+        "name": "system.log",
+        "path": "/home/analyst/Logs/system.log",
+        "size": 86,
+        "type": "Текст UTF-8",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": "08:00 Система готова\n09:00 Проверка диска завершена",
+        "sha256": "10bb3b01975fa8ab344dcdefd196a87474e496b937eec60a3d815f6cc5442e65",
+        "evidence": false
+      }
+    ],
+    "lesson": "Серия отказов обосновывает дальнейшую проверку. По одному журналу нельзя установить личность инициатора.",
+    "requirements": {},
+    "question": "В какую минуту началась серия отказов входа? Введите ЧЧ:ММ.",
+    "answers": [
+      "10:41"
+    ]
+  },
+  {
+    "title": "Проверка целостности файлов",
+    "level": "Средняя",
+    "description": "Редактор заметил изменение в расписании. Сравните два документа с эталонными суммами и назовите изменённый файл.",
+    "goals": [
+      {
+        "label": "Просмотреть каталог документов",
+        "events": [
+          "list:Documents"
+        ]
+      },
+      {
+        "label": "Прочитать эталонные суммы",
+        "events": [
+          "cat:Documents/reference.txt"
+        ]
+      },
+      {
+        "label": "Получить суммы обоих файлов",
+        "events": [
+          "sha256sum:Documents/plan.txt",
+          "sha256sum:Documents/rules.txt"
+        ]
+      },
+      {
+        "label": "Назвать изменённый файл",
+        "events": [
+          "answer"
+        ]
+      }
+    ],
+    "hints": [
+      "Уточните, какие документы находятся в Documents.",
+      "Прочитайте reference.txt. Для каждого документа вызовите sha256sum.",
+      "Сравните каждую сумму со строкой того же имени в эталоне. В ответ запишите имя файла с расхождением."
+    ],
+    "files": [
+      {
+        "name": "plan.txt",
+        "path": "/home/analyst/Documents/plan.txt",
+        "size": 24,
+        "type": "Текст UTF-8",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": "Занятие в 14:30.",
+        "sha256": "2798cb4dd36481171b7cbd2efe1c56df6148ad3d436ad1a0e09cfb4a8d822747",
+        "evidence": false
+      },
+      {
+        "name": "rules.txt",
+        "path": "/home/analyst/Documents/rules.txt",
+        "size": 53,
+        "type": "Текст UTF-8",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": "Изменения согласует учитель.",
+        "sha256": "07e7407a9614ed14cd4ac92d1acbe371e4373f019d8ad6e977ea452a86ea0698",
+        "evidence": false
+      },
+      {
+        "name": "reference.txt",
+        "path": "/home/analyst/Documents/reference.txt",
+        "size": 150,
+        "type": "Текст UTF-8",
+        "created": "2026-03-10 09:00",
+        "modified": "2026-03-10 09:24",
+        "permissions": "-rw-r--r--",
+        "hidden": false,
+        "content": "9c17a51119b688ec1079ceef2aff6eac62007a6baace981112d4d3e644beb2c2  plan.txt\n07e7407a9614ed14cd4ac92d1acbe371e4373f019d8ad6e977ea452a86ea0698  rules.txt",
+        "sha256": "836157ea5385a20440ea501f5688e02d6f61bf2349b641d281b3031259b4f8c6",
+        "evidence": false
+      }
+    ],
+    "lesson": "Различие SHA-256 указывает на изменение данных. Для вывода о вредоносности нужны дополнительные свидетельства.",
+    "requirements": {},
+    "question": "Какой документ отличается от эталона? Введите имя файла.",
+    "answers": [
+      "plan.txt"
+    ]
+  }
+]
