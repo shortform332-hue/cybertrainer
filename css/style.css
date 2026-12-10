@@ -855,7 +855,7 @@ main .study-link {min-height:44px;align-items:center}
   .module-card .card-top {min-height:66px;padding-top:12px;padding-bottom:12px}
 }
 
-.hero-art,.brand img {filter:hue-rotate(315deg)}
+.hero-art {filter:hue-rotate(315deg)}
 
 .cipher-alphabet {
   max-width: 62ch;
